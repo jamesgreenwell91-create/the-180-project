@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The 180 Project</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#06271d">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">THE 180 PROJECT</p>
+      <h1>Life Dashboard</h1>
+      <p class="subtitle">Fitness • Sobriety • Money • School • Bellemont</p>
+      <div class="goal-row">
+        <div><span>Start</span><b>230</b></div>
+        <div><span>Goal</span><b>180</b></div>
+        <div><span>Focus</span><b>90 Days</b></div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="active" onclick="showTab('today', this)">Today</button>
+      <button onclick="showTab('fitness', this)">Fitness</button>
+      <button onclick="showTab('goals', this)">Goals</button>
+      <button onclick="showTab('journal', this)">Journal</button>
+    </nav>
+
+    <section id="today" class="tab-content active">
+      <div class="card">
+        <h2>Today's Wins</h2>
+        <div id="dailyChecklist"></div>
+        <button class="dark" onclick="resetToday()">Reset Today</button>
+      </div>
+
+      <div class="card">
+        <h2>Current Weight</h2>
+        <div class="weight-entry">
+          <input id="weightInput" type="number" placeholder="Enter weight">
+          <button onclick="saveWeight()">Save</button>
+        </div>
+        <p id="weightStatus" class="muted"></p>
+      </div>
+
+      <div class="card quote">
+        <h2>Mission</h2>
+        <p>Every shake, every walk, every lift, every better choice is proof that I am becoming the man I want to be.</p>
+      </div>
+    </section>
+
+    <section id="fitness" class="tab-content">
+      <div class="card">
+        <h2>Nutrition Blueprint</h2>
+        <div class="meal"><b>10:00 AM</b><span>Protein Shake #1</span></div>
+        <div class="meal"><b>2:00 PM</b><span>Protein Shake #2</span></div>
+        <div class="meal"><b>6:00 PM</b><span>Protein Shake #3</span></div>
+        <div class="meal"><b>7:00 PM</b><span>Main Protein Meal</span></div>
+        <p class="muted">Shake: whey, frozen berries, spinach, water, ice.</p>
+      </div>
+
+      <div class="card">
+        <h2>3-Day Lifting Plan</h2>
+        <details open><summary>Monday — Push</summary><p>Bench press, incline dumbbell press, shoulder press, lateral raises, tricep pushdowns.</p></details>
+        <details><summary>Wednesday — Pull</summary><p>Lat pulldown, seated row, dumbbell row, face pulls, bicep curls.</p></details>
+        <details><summary>Friday — Legs</summary><p>Squats, leg press, Romanian deadlifts, walking lunges, calf raises.</p></details>
+        <details><summary>Saturday — Long Hike</summary><p>60–120 minutes. Annadel, Taylor Mountain, Spring Lake, Hood Mountain, Sonoma Overlook.</p></details>
+      </div>
+    </section>
+
+    <section id="goals" class="tab-content">
+      <div class="card">
+        <h2>Victory Board</h2>
+        <div id="victoryBoard"></div>
+      </div>
+
+      <div class="card">
+        <h2>Life Pillars</h2>
+        <label>Fitness Goal<textarea id="fitnessGoal"></textarea></label>
+        <label>Money Goal<textarea id="moneyGoal"></textarea></label>
+        <label>School Goal<textarea id="schoolGoal"></textarea></label>
+        <label>Bellemont Goal<textarea id="businessGoal"></textarea></label>
+        <button onclick="saveGoals()">Save Goals</button>
+      </div>
+    </section>
+
+    <section id="journal" class="tab-content">
+      <div class="card">
+        <h2>Daily Journal</h2>
+        <textarea id="journalEntry" placeholder="What did I do today that moves me forward?"></textarea>
+        <button onclick="saveJournal()">Save Today's Entry</button>
+        <p class="muted">Stored on this phone/browser.</p>
+      </div>
+
+      <div class="card">
+        <h2>Recent Entry</h2>
+        <p id="recentEntry" class="journal-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "The 180 Project Life Dashboard",
+  "short_name": "180 Project",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#04150f",
+  "theme_color": "#06271d",
+  "description": "James Greenwell's personal fitness and life dashboard.",
+  "icons": []
+}
